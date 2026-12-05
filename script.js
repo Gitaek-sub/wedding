@@ -114,11 +114,11 @@
   });
   var frame = $('.map-view iframe');
   if (frame) {
-    var load = function () { if (!frame.src) frame.src = frame.getAttribute('data-src'); };
+    var loadMap = function () { if (!frame.src) frame.src = frame.getAttribute('data-src'); };
     if ('IntersectionObserver' in window) {
-      var mo = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { load(); mo.disconnect(); } }, { rootMargin: '300px' });
+      var mo = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { loadMap(); mo.disconnect(); } }, { rootMargin: '300px' });
       mo.observe(frame);
-    } else load();
+    } else loadMap();
     var lock = $('.map-lock');
     lock.addEventListener('click', function () { lock.hidden = true; });
   }
