@@ -65,7 +65,7 @@ p{margin:0}
 .dday{font-size:.95rem}.dday b{color:var(--sage)}.dday .heart{color:var(--sage-l)}
 
 .gallery{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
-.gallery img{width:100%;aspect-ratio:1/1;object-fit:cover;cursor:pointer;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.gallery img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:50% 35%;cursor:pointer;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .gallery:not(.open) img.more{display:none}
 
 .stack6{display:flex;flex-direction:column;align-items:center;gap:.45rem}.stack10{width:100%;display:flex;flex-direction:column;gap:.6rem}
