@@ -8,6 +8,6 @@ https://gitaek-sub.github.io/wedding/
 | --- | --- |
 | index.html | 본문 |
 | style.css | 스타일 |
-| script.js | D-day, 복사, 공유, 방명록 |
-| config.js | 방명록 주소, 예식 날짜 |
+| script.js | 카운트다운, 지도, 복사, 공유, 큰 글씨, 방명록 |
+| config.js | 방명록 주소, 예식 일시 |
 | images/ | 사진 |

@@ -16,107 +16,158 @@
 <meta property="og:image:height" content="630">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&family=Pinyon+Script&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main class="page">
 
-<header class="cover">
-  <p class="en-date">2027 · 04 · 11</p>
-  <div class="arch"><img src="images/cover-0407.jpg" alt="이기택과 이지은" draggable="false"></div>
-  <h1>이기택 <span class="dot">·</span> 이지은</h1>
-  <p class="muted lh">2027년 4월 11일 일요일 오전 11시<br>서울대학교 이라운지</p>
+<header class="hero" id="top">
+  <img class="hero-img" src="images/hero-1448.jpg" alt="하늘 아래 함께 선 이기택과 이지은" draggable="false">
+  <div class="hero-text">
+    <p class="script">We're getting married</p>
+    <p class="hero-date">2027 · 04 · 11</p>
+  </div>
 </header>
 
-<section class="sec alt">
-  <div class="head"><p class="en">Invitation</p><h2>소중한 분들을 초대합니다</h2></div>
-  <p class="greeting">봄이 오는 길목에서<br>서로의 손을 잡고<br>새로운 걸음을 내딛습니다.<br><br>늘 곁에서 아껴주신 분들을 모시고<br>약속의 자리를 마련하였습니다.<br>귀한 걸음 하시어 축복해 주시면<br>더없는 기쁨으로 간직하겠습니다.</p>
-  <span class="rule"></span>
-  <div class="stack8">
-    <p class="parents"><span class="muted">이용혁 · 위수진</span><span class="rel"> 의 차남 </span><span class="pname">기택</span></p>
-    <p class="parents"><span class="muted">이동현 · 박동월</span><span class="rel"> 의 장녀 </span><span class="pname">지은</span></p>
+<section class="intro">
+  <h1 class="rv">이기택 <span>·</span> 이지은</h1>
+  <p class="rv">2027년 4월 11일 일요일 오전 11시<br>서울대학교 이라운지</p>
+</section>
+
+<section class="sec alt" id="invitation">
+  <div class="head rv"><p class="en">Invitation</p><h2>소중한 분들을 초대합니다</h2></div>
+  <p class="greeting rv">봄이 오는 길목에서<br>서로의 손을 잡고<br>새로운 걸음을 내딛습니다.<br><br>늘 곁에서 아껴주신 분들을 모시고<br>약속의 자리를 마련하였습니다.<br>귀한 걸음 하시어 축복해 주시면<br>더없는 기쁨으로 간직하겠습니다.</p>
+  <figure class="polaroid rv"><img src="images/g-0048.jpg" alt="나란히 앉은 이기택과 이지은" draggable="false"><figcaption>with love</figcaption></figure>
+  <div class="parents rv">
+    <p><span class="pp">이용혁 · 위수진</span><span class="rel">의 차남</span><b>기택</b></p>
+    <p><span class="pp">이동현 · 박동월</span><span class="rel">의 장녀</span><b>지은</b></p>
   </div>
 </section>
 
-<img class="break" src="images/break-1448.jpg" alt="" draggable="false">
-
-<section class="sec">
-  <div class="head"><p class="en">Wedding Day</p><h2>2027년 4월 11일 일요일 오전 11시</h2></div>
-  <div class="calendar">
+<section class="sec" id="day">
+  <div class="head rv"><p class="en">Wedding Day</p><h2>2027년 4월 11일 일요일 오전 11시</h2></div>
+  <p class="muted rv">서울대학교 이라운지</p>
+  <div class="calendar rv">
     <p class="month">April</p>
     <div class="cal-grid"><span class="dow sun">일</span><span class="dow">월</span><span class="dow">화</span><span class="dow">수</span><span class="dow">목</span><span class="dow">금</span><span class="dow">토</span><span></span><span></span><span></span><span></span><span class="">1</span><span class="">2</span><span class="">3</span><span class="sun">4</span><span class="">5</span><span class="">6</span><span class="">7</span><span class="">8</span><span class="">9</span><span class="">10</span><span><b class="today">11</b></span><span class="">12</span><span class="">13</span><span class="">14</span><span class="">15</span><span class="">16</span><span class="">17</span><span class="sun">18</span><span class="">19</span><span class="">20</span><span class="">21</span><span class="">22</span><span class="">23</span><span class="">24</span><span class="sun">25</span><span class="">26</span><span class="">27</span><span class="">28</span><span class="">29</span><span class="">30</span><span></span></div>
   </div>
-  <p id="dday" class="dday"></p>
+  <div class="count rv" aria-label="예식까지 남은 시간">
+    <div><b id="cd-d">0</b><span>Days</span></div><i>:</i>
+    <div><b id="cd-h">0</b><span>Hour</span></div><i>:</i>
+    <div><b id="cd-m">0</b><span>Min</span></div><i>:</i>
+    <div><b id="cd-s">0</b><span>Sec</span></div>
+  </div>
+  <p id="dday" class="dday rv"></p>
 </section>
 
-<section class="sec alt">
-  <div class="head"><p class="en">Gallery</p><h2>우리의 순간</h2></div>
-  <div class="gallery"><img src="images/g-0034.jpg" alt="웨딩 사진 1" loading="lazy" draggable="false"><img src="images/g-0048.jpg" alt="웨딩 사진 2" loading="lazy" draggable="false"><img src="images/g-0660.jpg" alt="웨딩 사진 3" loading="lazy" draggable="false"><img src="images/g-0712.jpg" alt="웨딩 사진 4" loading="lazy" draggable="false"><img src="images/g-1269.jpg" alt="웨딩 사진 5" loading="lazy" draggable="false"><img src="images/g-1331.jpg" alt="웨딩 사진 6" loading="lazy" draggable="false"><img src="images/g-1620.jpg" alt="웨딩 사진 7" loading="lazy" draggable="false"><img src="images/g-1584.jpg" alt="웨딩 사진 8" loading="lazy" draggable="false"></div>
+<section class="sec alt" id="gallery">
+  <div class="head rv"><p class="en">Gallery</p><h2>우리의 순간</h2></div>
+  <div class="gallery rv" id="gal"><img src="images/cover-0407.jpg" alt="웨딩 사진 1" loading="lazy" draggable="false"><img src="images/g-0034.jpg" alt="웨딩 사진 2" loading="lazy" draggable="false"><img src="images/g-0660.jpg" alt="웨딩 사진 3" loading="lazy" draggable="false"><img src="images/g-0712.jpg" alt="웨딩 사진 4" loading="lazy" draggable="false"><img src="images/g-1269.jpg" alt="웨딩 사진 5" loading="lazy" draggable="false"><img src="images/g-1331.jpg" alt="웨딩 사진 6" loading="lazy" draggable="false"><img src="images/g-1620.jpg" alt="웨딩 사진 7" loading="lazy" draggable="false" class=more><img src="images/g-1584.jpg" alt="웨딩 사진 8" loading="lazy" draggable="false" class=more><img src="images/break-1448.jpg" alt="웨딩 사진 9" loading="lazy" draggable="false" class=more></div>
+  <button type="button" class="btn ghost" id="gal-more" aria-expanded="false">더보기</button>
 </section>
 
-<section class="sec">
-  <div class="head"><p class="en">Location</p><h2>오시는 길</h2></div>
-  <div class="stack4"><p class="venue">서울대학교 이라운지</p>
-  <p class="muted lh">서울특별시 관악구 관악로 1<br>서울대학교 310동 엔지니어하우스</p></div>
-  <div class="map"><svg role="img" aria-label="약도: 서울대입구역과 낙성대역에서 서울대학교 310동 엔지니어하우스 이라운지까지" viewBox="0 0 360 280" style="display:block;width:100%;height:auto" font-family="Noto Sans KR, sans-serif"><rect x="0" y="0" width="360" height="280" fill="#F3EFE7"></rect><path d="M0,150 C60,140 110,128 170,135 C230,142 300,120 360,128 L360,280 L0,280 Z" fill="#E1E7D8"></path><path d="M0,46 L360,46" fill="none" stroke="#D5CDBF" stroke-width="11" stroke-linecap="round"></path><path d="M0,46 L360,46" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"></path><path d="M78,46 C78,90 70,120 66,150" fill="none" stroke="#D5CDBF" stroke-width="11" stroke-linecap="round"></path><path d="M78,46 C78,90 70,120 66,150" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"></path><path d="M280,46 C285,80 300,110 304,138" fill="none" stroke="#D5CDBF" stroke-width="9" stroke-linecap="round"></path><path d="M280,46 C285,80 300,110 304,138" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"></path><path d="M66,150 C110,175 140,210 196,206" fill="none" stroke="#D5CDBF" stroke-width="8" stroke-linecap="round"></path><path d="M66,150 C110,175 140,210 196,206" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"></path><path d="M304,138 C292,160 272,172 258,176 C238,186 222,200 196,206" fill="none" stroke="#D5CDBF" stroke-width="8" stroke-linecap="round"></path><path d="M304,138 C292,160 272,172 258,176 C238,186 222,200 196,206" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"></path><path d="M78,46 C78,90 70,120 66,150 C110,175 140,210 196,206" fill="none" stroke="#5F6C4E" stroke-width="2.2" stroke-dasharray="5 4"></path><path d="M280,46 C285,80 300,110 304,138 C292,160 272,172 258,176 C238,186 222,200 196,206" fill="none" stroke="#7A6956" stroke-width="2.2" stroke-dasharray="2 3"></path><circle cx="78" cy="46" r="8" fill="#FFFFFF" stroke="#3DA35D" stroke-width="3.5"></circle><circle cx="280" cy="46" r="8" fill="#FFFFFF" stroke="#3DA35D" stroke-width="3.5"></circle><text x="78" y="26" text-anchor="middle" font-size="13" font-weight="600" fill="#36322E">서울대입구역</text><text x="280" y="26" text-anchor="middle" font-size="13" font-weight="600" fill="#36322E">낙성대역</text><text x="96" y="72" text-anchor="start" font-size="11" font-weight="400" fill="#6A645D">3번 출구</text><text x="298" y="72" text-anchor="start" font-size="11" font-weight="400" fill="#6A645D">4번 출구</text><text x="180" y="66" text-anchor="middle" font-size="11" font-weight="400" fill="#6A645D">남부순환로</text><text x="60" y="104" text-anchor="end" font-size="11" font-weight="400" fill="#6A645D">관악로</text><rect x="61" y="145" width="10" height="10" fill="#36322E"></rect><text x="52" y="155" text-anchor="end" font-size="12" font-weight="600" fill="#36322E">정문</text><rect x="299" y="133" width="10" height="10" fill="#36322E"></rect><text x="316" y="143" text-anchor="start" font-size="12" font-weight="600" fill="#36322E">후문</text><circle cx="258" cy="176" r="3" fill="#6A645D"></circle><text x="266" y="194" text-anchor="start" font-size="10.5" font-weight="400" fill="#6A645D">기숙사 삼거리</text><circle cx="178" cy="196" r="4.5" fill="#7A6956" stroke="#FFFFFF" stroke-width="1.5"></circle><text x="170" y="178" text-anchor="end" font-size="11" font-weight="400" fill="#36322E">제2공학관</text><circle cx="196" cy="206" r="10" fill="#5F6C4E" stroke="#FFFFFF" stroke-width="2"></circle><circle cx="196" cy="206" r="3.5" fill="#FFFFFF"></circle><path d="M190,222 L196,216 L202,222 Z" fill="#5F6C4E"></path><rect x="120" y="222" width="152" height="38" rx="3" fill="#5F6C4E"></rect><text x="196" y="238" text-anchor="middle" font-size="12.5" font-weight="600" fill="#FFFFFF">서울대학교 이라운지</text><text x="196" y="253" text-anchor="middle" font-size="10.5" font-weight="400" fill="#F1F2EC">310동 엔지니어하우스</text><line x1="14" y1="236" x2="36" y2="236" stroke="#5F6C4E" stroke-width="2.2" stroke-dasharray="5 4"></line><text x="42" y="240" text-anchor="start" font-size="11" font-weight="400" fill="#36322E">5511 · 5513</text><line x1="14" y1="256" x2="36" y2="256" stroke="#7A6956" stroke-width="2.2" stroke-dasharray="2 3"></line><text x="42" y="260" text-anchor="start" font-size="11" font-weight="400" fill="#36322E">마을버스 02</text><text x="304" y="275" text-anchor="middle" font-size="10.5" font-weight="400" fill="#55604A">서울대학교 관악캠퍼스</text><path d="M340,94 L346,108 L340,104 L334,108 Z" fill="#36322E"></path><text x="340" y="90" text-anchor="middle" font-size="10" font-weight="600" fill="#36322E">N</text></svg></div>
-  <div class="map-btns">
+<section class="sec" id="location">
+  <div class="head rv"><p class="en">Location</p><h2>오시는 길</h2></div>
+  <div class="rv stack6"><p class="venue">서울대학교 이라운지</p>
+    <p class="muted">서울특별시 관악구 관악로 1<br>서울대학교 310동 엔지니어하우스</p>
+    <button type="button" class="chip" data-copy="서울특별시 관악구 관악로 1 서울대학교 310동 엔지니어하우스">주소 복사</button></div>
+  <div class="mapbox rv">
+    <div class="seg" role="tablist" aria-label="지도 보기 방식">
+      <button type="button" role="tab" aria-selected="true" data-view="map">지도</button>
+      <button type="button" role="tab" aria-selected="false" data-view="sketch">약도</button>
+    </div>
+    <div class="map-view" data-panel="map"><iframe title="이라운지 서울대점 지도" data-src="https://maps.google.com/maps?q=37.448538,126.950953&z=17&hl=ko&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><button type="button" class="map-lock">탭하여 지도 조작</button></div>
+    <div class="map-view sketch" data-panel="sketch" hidden><svg role="img" aria-label="약도: 서울대입구역과 낙성대역에서 서울대학교 310동 엔지니어하우스 이라운지까지" viewBox="0 0 360 280" style="display:block;width:100%;height:auto" font-family="Noto Sans KR, sans-serif"><rect x="0" y="0" width="360" height="280" fill="#F3EFE7"></rect><path d="M0,150 C60,140 110,128 170,135 C230,142 300,120 360,128 L360,280 L0,280 Z" fill="#E1E7D8"></path><path d="M0,46 L360,46" fill="none" stroke="#D5CDBF" stroke-width="11" stroke-linecap="round"></path><path d="M0,46 L360,46" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"></path><path d="M78,46 C78,90 70,120 66,150" fill="none" stroke="#D5CDBF" stroke-width="11" stroke-linecap="round"></path><path d="M78,46 C78,90 70,120 66,150" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"></path><path d="M280,46 C285,80 300,110 304,138" fill="none" stroke="#D5CDBF" stroke-width="9" stroke-linecap="round"></path><path d="M280,46 C285,80 300,110 304,138" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"></path><path d="M66,150 C110,175 140,210 196,206" fill="none" stroke="#D5CDBF" stroke-width="8" stroke-linecap="round"></path><path d="M66,150 C110,175 140,210 196,206" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"></path><path d="M304,138 C292,160 272,172 258,176 C238,186 222,200 196,206" fill="none" stroke="#D5CDBF" stroke-width="8" stroke-linecap="round"></path><path d="M304,138 C292,160 272,172 258,176 C238,186 222,200 196,206" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"></path><path d="M78,46 C78,90 70,120 66,150 C110,175 140,210 196,206" fill="none" stroke="$OLV" stroke-width="2.2" stroke-dasharray="5 4"></path><path d="M280,46 C285,80 300,110 304,138 C292,160 272,172 258,176 C238,186 222,200 196,206" fill="none" stroke="$TAU" stroke-width="2.2" stroke-dasharray="2 3"></path><circle cx="78" cy="46" r="8" fill="#FFFFFF" stroke="#3DA35D" stroke-width="3.5"></circle><circle cx="280" cy="46" r="8" fill="#FFFFFF" stroke="#3DA35D" stroke-width="3.5"></circle><text x="78" y="26" text-anchor="middle" font-size="13" font-weight="600" fill="$INK">서울대입구역</text><text x="280" y="26" text-anchor="middle" font-size="13" font-weight="600" fill="$INK">낙성대역</text><text x="96" y="72" text-anchor="start" font-size="11" font-weight="400" fill="$SUB">3번 출구</text><text x="298" y="72" text-anchor="start" font-size="11" font-weight="400" fill="$SUB">4번 출구</text><text x="180" y="66" text-anchor="middle" font-size="11" font-weight="400" fill="$SUB">남부순환로</text><text x="60" y="104" text-anchor="end" font-size="11" font-weight="400" fill="$SUB">관악로</text><rect x="61" y="145" width="10" height="10" fill="$INK"></rect><text x="52" y="155" text-anchor="end" font-size="12" font-weight="600" fill="$INK">정문</text><rect x="299" y="133" width="10" height="10" fill="$INK"></rect><text x="316" y="143" text-anchor="start" font-size="12" font-weight="600" fill="$INK">후문</text><circle cx="258" cy="176" r="3" fill="$SUB"></circle><text x="266" y="194" text-anchor="start" font-size="10.5" font-weight="400" fill="$SUB">기숙사 삼거리</text><circle cx="178" cy="196" r="4.5" fill="$TAU" stroke="#FFFFFF" stroke-width="1.5"></circle><text x="170" y="178" text-anchor="end" font-size="11" font-weight="400" fill="$INK">제2공학관</text><circle cx="196" cy="206" r="10" fill="$OLV" stroke="#FFFFFF" stroke-width="2"></circle><circle cx="196" cy="206" r="3.5" fill="#FFFFFF"></circle><path d="M190,222 L196,216 L202,222 Z" fill="$OLV"></path><rect x="120" y="222" width="152" height="38" rx="3" fill="$OLV"></rect><text x="196" y="238" text-anchor="middle" font-size="12.5" font-weight="600" fill="#FFFFFF">서울대학교 이라운지</text><text x="196" y="253" text-anchor="middle" font-size="10.5" font-weight="400" fill="#F1F2EC">310동 엔지니어하우스</text><line x1="14" y1="236" x2="36" y2="236" stroke="$OLV" stroke-width="2.2" stroke-dasharray="5 4"></line><text x="42" y="240" text-anchor="start" font-size="11" font-weight="400" fill="$INK">5511 · 5513</text><line x1="14" y1="256" x2="36" y2="256" stroke="$TAU" stroke-width="2.2" stroke-dasharray="2 3"></line><text x="42" y="260" text-anchor="start" font-size="11" font-weight="400" fill="$INK">마을버스 02</text><text x="304" y="275" text-anchor="middle" font-size="10.5" font-weight="400" fill="#55604A">서울대학교 관악캠퍼스</text><path d="M340,94 L346,108 L340,104 L334,108 Z" fill="$INK"></path><text x="340" y="90" text-anchor="middle" font-size="10" font-weight="600" fill="$INK">N</text></svg></div>
+  </div>
+  <div class="nav-btns rv">
     <a class="btn" href="https://map.naver.com/p/search/%EC%9D%B4%EB%9D%BC%EC%9A%B4%EC%A7%80%20%EC%84%9C%EC%9A%B8%EB%8C%80%EC%A0%90" target="_blank" rel="noopener">네이버 지도</a>
     <a class="btn" href="https://map.kakao.com/link/search/%EC%9D%B4%EB%9D%BC%EC%9A%B4%EC%A7%80%20%EC%84%9C%EC%9A%B8%EB%8C%80%EC%A0%90" target="_blank" rel="noopener">카카오맵</a>
-    <button type="button" class="btn" data-copy="서울특별시 관악구 관악로 1 서울대학교 310동 엔지니어하우스">주소 복사</button>
   </div>
-  <div class="infos">
-    <div class="info"><p class="t">지하철 · 버스</p><p>2호선 서울대입구역 3번 출구 앞 정류장<br>5511 · 5513번 승차 → ‘제2공학관’ 하차</p><p>2호선 낙성대역 4번 출구 앞 정류장<br>마을버스 02번 승차 → ‘제2공학관’ 하차</p></div>
-    <div class="info"><p class="t">자가용</p><p>내비게이션에서 ‘이라운지 서울대점’ 검색</p><p>정문으로 오실 때: 직진 후 언덕을 돌아 왼쪽</p><p>후문으로 오실 때: 기숙사 삼거리에서 좌회전 후 오른쪽</p></div>
-  </div>
-</section>
-
-<section class="sec alt">
-  <div class="head"><p class="en">Information</p><h2>안내 말씀</h2></div>
-  <div class="card">
-    <div class="nrow"><p class="t">주차</p><p>웨딩홀 주차장 외에 캠퍼스 길가에도 주차하실 수 있습니다.<br>주차 등록은 웨딩홀 안에서 해 주세요.</p></div>
-    <div class="nrow"><p class="t">셔틀버스</p><p>예식일은 주말이라 학교 셔틀버스가 운행하지 않습니다.<br>시내버스나 마을버스를 이용해 주세요.</p></div>
-    <div class="nrow"><p class="t">ATM</p><p>웨딩홀 건물에는 ATM이 없습니다.<br>맞은편 공대 건물 외부의 ATM을 이용해 주세요.</p></div>
+  <div class="ways">
+    <div class="way rv"><p class="t"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 17h12M5 5h14v11a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1zM5 11h14M8 20v-3M16 20v-3"/></svg>지하철 · 버스</p>
+      <p>2호선 서울대입구역 3번 출구 앞 정류장<br>5511 · 5513번 승차 → ‘제2공학관’ 하차</p>
+      <p>2호선 낙성대역 4번 출구 앞 정류장<br>마을버스 02번 승차 → ‘제2공학관’ 하차</p></div>
+    <div class="way rv"><p class="t"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16V12l2-5h12l2 5v4M4 16h16M7 16v2M17 16v2M7 12.5h.01M17 12.5h.01"/></svg>자가용</p>
+      <p>내비게이션에서 ‘이라운지 서울대점’ 검색</p>
+      <p>정문으로 오실 때: 직진 후 언덕을 돌아 왼쪽<br>후문으로 오실 때: 기숙사 삼거리에서 좌회전 후 오른쪽</p></div>
   </div>
 </section>
 
-<section class="sec">
-  <div class="head"><p class="en">Account</p><h2>마음 전하실 곳</h2></div>
-  <p class="muted lh">참석이 어려우신 분들을 위해 기재하였습니다.<br>너그러운 마음으로 양해 부탁드립니다.</p>
-  <div class="stack10">
+<section class="sec alt" id="info">
+  <div class="head rv"><p class="en">Information</p><h2>안내 말씀</h2></div>
+  <div class="tabs rv">
+    <div class="seg" role="tablist" aria-label="안내 항목">
+      <button type="button" role="tab" aria-selected="true" data-tab="park">주차</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="shuttle">셔틀버스</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="atm">ATM</button>
+    </div>
+    <div class="tab-body" data-tabpanel="park"><p>웨딩홀 주차장 외에 캠퍼스 길가에도 주차하실 수 있습니다.</p><p>주차 등록은 웨딩홀 안에서 해 주세요.</p></div>
+    <div class="tab-body" data-tabpanel="shuttle" hidden><p>예식일은 주말이라 학교 셔틀버스가 운행하지 않습니다.</p><p>시내버스나 마을버스를 이용해 주세요.</p></div>
+    <div class="tab-body" data-tabpanel="atm" hidden><p>웨딩홀 건물에는 ATM이 없습니다.</p><p>맞은편 공대 건물 외부의 ATM을 이용해 주세요.</p></div>
+  </div>
+</section>
+
+<section class="sec" id="account">
+  <div class="head rv"><p class="en">Account</p><h2>마음 전하실 곳</h2></div>
+  <p class="muted rv">참석이 어려우신 분들을 위해 기재하였습니다.<br>너그러운 마음으로 양해 부탁드립니다.</p>
+  <div class="stack10 rv">
     <details class="acc"><summary>신랑측 계좌번호</summary>
-      <div class="acc-row"><div><span class="muted small">신랑 · 예금주 이기택</span><span class="acc-num">카카오뱅크 3333-03-4998800</span></div><button type="button" class="btn sm" data-copy-from="prev">복사</button></div>
-    </details>
+      <div class="acc-row"><div><span class="muted small">신랑 · 예금주 이기택</span><span class="acc-num">카카오뱅크 3333-03-4998800</span></div>
+      <button type="button" class="chip" data-copy-from="prev">복사</button></div></details>
     <details class="acc"><summary>신부측 계좌번호</summary>
-      <div class="acc-row"><div><span class="muted small">신부 · 예금주 이기택</span><span class="acc-num">카카오뱅크 3333-03-4998800</span></div><button type="button" class="btn sm" data-copy-from="prev">복사</button></div>
-    </details>
+      <div class="acc-row"><div><span class="muted small">신부 · 예금주 이기택</span><span class="acc-num">카카오뱅크 3333-03-4998800</span></div>
+      <button type="button" class="chip" data-copy-from="prev">복사</button></div></details>
   </div>
 </section>
 
 <section class="sec alt" id="guestbook">
-  <div class="head"><p class="en">Guestbook</p><h2>축하 한마디</h2></div>
-  <form id="gb-form" class="gb-form" autocomplete="off">
+  <div class="head rv"><p class="en">Guestbook</p><h2>축하 한마디</h2></div>
+  <p class="muted rv">따뜻한 축하의 말을 남겨 주세요.</p>
+  <button type="button" class="btn primary rv" id="gb-open">글쓰기</button>
+  <p id="gb-empty" class="gb-empty">아직 남겨진 글이 없습니다.<br>첫 축하 인사를 남겨 주세요.</p>
+  <div id="gb-list" class="gb-list"></div>
+  <nav id="gb-pages" class="pages" aria-label="방명록 페이지"></nav>
+</section>
+
+<section class="sec closing">
+  <p class="rv">저희 두 사람의 시작을 축복해 주시는<br>모든 분들께 깊이 감사드립니다.</p>
+  <p class="sign rv">신랑 이기택 · 신부 이지은</p>
+  <div class="stack10 rv">
+    <button type="button" class="btn primary" data-share>청첩장 공유하기</button>
+    <button type="button" class="btn" id="link-btn">청첩장 주소 복사하기</button>
+  </div>
+</section>
+
+</main>
+
+<nav class="bar" aria-label="빠른 메뉴">
+  <button type="button" id="big-btn" aria-pressed="false"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18 9 6l5 12M5.8 14h6.4M17 9v6M14 12h6"/></svg><span>큰 글씨</span></button>
+  <button type="button" id="menu-btn"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>목차</span></button>
+  <button type="button" data-share><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="18" cy="18" r="2.2"/><path d="m8 11 8-4M8 13l8 4"/></svg><span>공유</span></button>
+</nav>
+
+<dialog id="menu" class="sheet" aria-label="목차">
+  <p class="sheet-t">목차</p>
+  <a href="#invitation">초대합니다</a><a href="#day">예식 일시</a><a href="#gallery">갤러리</a>
+  <a href="#location">오시는 길</a><a href="#info">안내 말씀</a><a href="#account">마음 전하실 곳</a><a href="#guestbook">축하 한마디</a>
+  <button type="button" class="btn" data-close>닫기</button>
+</dialog>
+
+<dialog id="gb-dialog" class="sheet" aria-label="방명록 글쓰기">
+  <form id="gb-form" method="dialog" autocomplete="off">
+    <p class="sheet-t">축하 한마디 남기기</p>
     <div class="two">
       <input id="gb-nick" aria-label="닉네임" placeholder="닉네임" maxlength="12">
       <input id="gb-pw" type="password" aria-label="비밀번호" placeholder="비밀번호 4자 이상">
     </div>
-    <textarea id="gb-msg" aria-label="축하 메시지" placeholder="축하의 마음을 남겨 주세요" rows="3" maxlength="500"></textarea>
+    <textarea id="gb-msg" aria-label="축하 메시지" placeholder="축하의 마음을 남겨 주세요" rows="4" maxlength="500"></textarea>
+    <p class="small muted">비밀번호는 글을 고치거나 지울 때 필요합니다.</p>
     <p id="gb-err" class="err" hidden></p>
-    <button type="submit" class="btn primary">남기기</button>
-    <p class="small muted left">비밀번호는 글을 고치거나 지울 때 필요합니다.</p>
+    <div class="two"><button type="button" class="btn" data-close>취소</button><button type="submit" class="btn primary">남기기</button></div>
   </form>
-  <p id="gb-empty" class="gb-empty">아직 남겨진 글이 없습니다.<br>첫 축하 인사를 남겨 주세요.</p>
-  <div id="gb-list" class="gb-list"></div>
-</section>
+</dialog>
 
-<footer class="share">
-  <button type="button" class="btn primary wide" id="share-btn">청첩장 공유하기</button>
-  <button type="button" class="btn wide" id="link-btn">청첩장 주소 복사하기</button>
-  <p class="en-date">2027 · 04 · 11</p>
-  <p class="sign">기택 · 지은</p>
-</footer>
-
-</main>
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="config.js"></script>
 <script src="script.js"></script>

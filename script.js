@@ -1,53 +1,123 @@
-// 모바일 청첩장 동작: D-day, 복사, 공유, 확대 방지, 방명록
+// 모바일 청첩장 동작 v2
 (function () {
   var CFG = window.WEDDING_CONFIG || {};
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
   function toast(text) {
-    var t = document.getElementById('toast');
-    t.textContent = text; t.classList.add('show');
+    var t = $('#toast'); t.textContent = text; t.classList.add('show');
     clearTimeout(t._h); t._h = setTimeout(function () { t.classList.remove('show'); }, 1600);
-  }
-  function copy(text) {
-    var done = function () { toast('복사되었습니다'); };
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(text).then(done, function () { fallback(text); done(); });
-    } else { fallback(text); done(); }
   }
   function fallback(text) {
     var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
     document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} ta.remove();
   }
+  function copy(text) {
+    var done = function () { toast('복사되었습니다'); };
+    try {
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, function () { fallback(text); done(); });
+      else { fallback(text); done(); }
+    } catch (e) { fallback(text); done(); }
+  }
 
-  // D-day: 방문자 기기의 오늘 날짜로 매번 계산 (자정이 지나면 하루씩 줄어듦)
+  // 스크롤 등장 효과
+  var rv = $$('.rv');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    rv.forEach(function (el) { io.observe(el); });
+  } else rv.forEach(function (el) { el.classList.add('in'); });
+
+  // 카운트다운과 D-day (방문자 기기 시각 기준)
+  var target = new Date(CFG.weddingAt || '2027-04-11T11:00:00+09:00');
+  function tick() {
+    var ms = Math.max(0, target - new Date());
+    var s = Math.floor(ms / 1000);
+    $('#cd-d').textContent = Math.floor(s / 86400);
+    $('#cd-h').textContent = Math.floor(s % 86400 / 3600);
+    $('#cd-m').textContent = Math.floor(s % 3600 / 60);
+    $('#cd-s').textContent = s % 60;
+  }
+  tick(); setInterval(tick, 1000);
   (function () {
-    var p = (CFG.weddingDate || '2027-04-11').split('-').map(Number);
-    var target = new Date(p[0], p[1] - 1, p[2]);
     var now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    var days = Math.round((target - today) / 86400000);
-    var el = document.getElementById('dday');
-    if (days > 0) el.innerHTML = '기택 <span class="heart">♥</span> 지은의 결혼식이 <b>' + days + '</b>일 남았습니다.';
-    else if (days === 0) el.innerHTML = '오늘은 기택 <span class="heart">♥</span> 지은의 결혼식 날입니다.';
-    else el.innerHTML = '기택 <span class="heart">♥</span> 지은의 결혼식에 함께해 주셔서 감사합니다.';
+    var day = new Date(2027, 3, 11), d = Math.round((day - today) / 86400000), el = $('#dday');
+    var h = '기택 <span class="heart">♥</span> 지은';
+    if (d > 0) el.innerHTML = h + '의 결혼식이 <b>' + d + '</b>일 남았습니다.';
+    else if (d === 0) el.innerHTML = '오늘은 ' + h + '의 결혼식 날입니다.';
+    else el.innerHTML = h + '의 결혼식에 함께해 주셔서 감사합니다.';
   })();
 
-  // 복사 버튼: data-copy 값, 또는 바로 앞의 계좌번호 글자를 그대로 복사 (HTML만 고치면 함께 바뀜)
+  // 갤러리 더보기 (확대 기능 없음)
+  $('#gal-more').addEventListener('click', function () {
+    var open = $('#gal').classList.toggle('open');
+    this.textContent = open ? '접기' : '더보기'; this.setAttribute('aria-expanded', open);
+  });
+
+  // 지도/약도 전환, 지도는 탭해야 조작 가능
+  $$('[data-view]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      $$('[data-view]').forEach(function (x) { x.setAttribute('aria-selected', x === b); });
+      $$('[data-panel]').forEach(function (p) { p.hidden = p.getAttribute('data-panel') !== b.getAttribute('data-view'); });
+    });
+  });
+  var frame = $('.map-view iframe');
+  if (frame) {
+    var load = function () { if (!frame.src) frame.src = frame.getAttribute('data-src'); };
+    if ('IntersectionObserver' in window) {
+      var mo = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { load(); mo.disconnect(); } }, { rootMargin: '300px' });
+      mo.observe(frame);
+    } else load();
+    var lock = $('.map-lock');
+    lock.addEventListener('click', function () { lock.hidden = true; });
+  }
+
+  // 안내 탭
+  $$('[data-tab]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      $$('[data-tab]').forEach(function (x) { x.setAttribute('aria-selected', x === b); });
+      $$('[data-tabpanel]').forEach(function (p) { p.hidden = p.getAttribute('data-tabpanel') !== b.getAttribute('data-tab'); });
+    });
+  });
+
+  // 복사, 공유
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-copy],[data-copy-from]');
-    if (!b) return;
-    if (b.hasAttribute('data-copy')) return copy(b.getAttribute('data-copy'));
-    var num = b.parentElement.querySelector('.acc-num');
-    if (num) copy(num.textContent.replace(/^\S+\s/, '').replace(/-/g, '') + ' ' + num.textContent.split(' ')[0]);
+    if (b) {
+      if (b.hasAttribute('data-copy')) return copy(b.getAttribute('data-copy'));
+      var num = b.parentElement.querySelector('.acc-num');
+      if (num) { var parts = num.textContent.trim().split(' '); copy(parts.slice(1).join('').replace(/-/g, '') + ' ' + parts[0]); }
+      return;
+    }
+    if (e.target.closest('[data-share]')) {
+      var url = CFG.preview ? 'https://gitaek-sub.github.io/wedding/' : location.href.split('#')[0];
+      var data = { title: '이기택 ♥ 이지은 결혼합니다', text: '2027년 4월 11일 일요일 오전 11시 · 서울대학교 이라운지', url: url };
+      if (navigator.share) navigator.share(data).catch(function () {}); else copy(url);
+    }
+  });
+  $('#link-btn').addEventListener('click', function () { copy(CFG.preview ? 'https://gitaek-sub.github.io/wedding/' : location.href.split('#')[0]); });
+
+  // 큰 글씨 (선택은 이 기기에만 기억)
+  var bigBtn = $('#big-btn');
+  function setBig(on) { document.documentElement.classList.toggle('big', on); bigBtn.setAttribute('aria-pressed', on); }
+  try { setBig(localStorage.getItem('big') === '1'); } catch (e) {}
+  bigBtn.addEventListener('click', function () {
+    var on = !document.documentElement.classList.contains('big'); setBig(on);
+    try { localStorage.setItem('big', on ? '1' : '0'); } catch (e) {}
+    toast(on ? '큰 글씨로 보기' : '기본 글씨로 보기');
   });
 
-  // 공유
-  document.getElementById('link-btn').addEventListener('click', function () { copy(location.href.split('#')[0]); });
-  document.getElementById('share-btn').addEventListener('click', function () {
-    var data = { title: '이기택 ♥ 이지은 결혼합니다', text: '2027년 4월 11일 일요일 오전 11시 · 서울대학교 이라운지', url: location.href.split('#')[0] };
-    if (navigator.share) navigator.share(data).catch(function () {});
-    else copy(data.url);
-  });
+  // 목차, 글쓰기 창
+  var menu = $('#menu'), gbd = $('#gb-dialog');
+  function openDlg(d) { if (d.showModal) d.showModal(); else d.setAttribute('open', ''); }
+  function closeDlg(d) { if (d.close) d.close(); else d.removeAttribute('open'); }
+  $('#menu-btn').addEventListener('click', function () { openDlg(menu); });
+  $$('#menu a').forEach(function (a) { a.addEventListener('click', function () { closeDlg(menu); }); });
+  $$('[data-close]').forEach(function (b) { b.addEventListener('click', function () { closeDlg(b.closest('dialog')); }); });
+  [menu, gbd].forEach(function (d) { d.addEventListener('click', function (e) { if (e.target === d) closeDlg(d); }); });
 
-  // 확대 방지: iOS 사파리는 viewport 설정을 무시하므로 제스처·더블탭을 따로 막는다
+  // 확대 방지 (iOS 제스처·더블탭)
   ['gesturestart', 'gesturechange', 'gestureend'].forEach(function (n) {
     document.addEventListener(n, function (e) { e.preventDefault(); }, { passive: false });
   });
@@ -57,14 +127,10 @@
   }, { passive: false });
 
   // ---------- 방명록 ----------
-  var URL = CFG.guestbookUrl, form = document.getElementById('gb-form');
-  var list = document.getElementById('gb-list'), empty = document.getElementById('gb-empty');
-  var err = document.getElementById('gb-err');
-  var entries = [];
-
-  function showErr(el, text) { el.textContent = text; el.hidden = !text; }
+  var URL = CFG.guestbookUrl, PER = 4, page = 1, entries = [];
+  var list = $('#gb-list'), empty = $('#gb-empty'), pages = $('#gb-pages'), err = $('#gb-err'), form = $('#gb-form');
+  function showErr(el, t) { el.textContent = t; el.hidden = !t; }
   function api(body) {
-    // text/plain 으로 보내야 Apps Script 가 CORS 사전 요청 없이 받는다
     return fetch(URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) })
       .then(function (r) { return r.json(); });
   }
@@ -76,9 +142,11 @@
   }
   function el(tag, cls, text) { var x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; }
   function render() {
-    list.innerHTML = '';
+    var total = Math.max(1, Math.ceil(entries.length / PER)); if (page > total) page = total;
+    list.innerHTML = ''; pages.innerHTML = '';
     empty.hidden = entries.length > 0;
-    entries.forEach(function (e) {
+    if (!URL) empty.innerHTML = CFG.preview ? '미리보기에서는 방명록 서버에 연결되지 않습니다.<br>게시된 사이트에서 글을 남길 수 있습니다.' : '방명록은 준비 중입니다.';
+    entries.slice((page - 1) * PER, page * PER).forEach(function (e) {
       var item = el('div', 'gb-item'), top = el('div', 'top');
       top.appendChild(el('span', 'nick', e.nick)); top.appendChild(el('span', 'date', e.date));
       item.appendChild(top); item.appendChild(el('p', 'msg', e.message));
@@ -88,43 +156,47 @@
       bD.onclick = function () { openEdit(item, e, 'delete'); };
       list.appendChild(item);
     });
+    if (total > 1) for (var i = 1; i <= total; i++) (function (n) {
+      var b = el('button', '', String(n)); b.type = 'button';
+      if (n === page) b.setAttribute('aria-current', 'page');
+      b.onclick = function () { page = n; render(); $('#guestbook').scrollIntoView(); };
+      pages.appendChild(b);
+    })(i);
   }
   function openEdit(item, e, act) {
-    var old = list.querySelector('.gb-edit'); if (old) old.remove();
+    var old = $('.gb-edit', list); if (old) old.remove();
     var box = el('div', 'gb-edit'), ta = null;
     if (act === 'edit') { ta = el('textarea'); ta.rows = 3; ta.maxLength = 500; ta.value = e.message; ta.setAttribute('aria-label', '수정할 메시지'); box.appendChild(ta); }
     var pw = el('input'); pw.type = 'password'; pw.placeholder = '작성할 때 입력한 비밀번호'; pw.setAttribute('aria-label', '비밀번호 확인');
     var msg = el('p', 'err'); msg.hidden = true;
-    var row = el('div', 'row'), ok = el('button', 'btn', act === 'edit' ? '수정 완료' : '삭제하기'), no = el('button', 'btn', '취소');
-    ok.type = no.type = 'button'; row.appendChild(ok); row.appendChild(no);
+    var row = el('div', 'two'), ok = el('button', 'btn', act === 'edit' ? '수정 완료' : '삭제하기'), no = el('button', 'btn', '취소');
+    ok.type = no.type = 'button'; row.appendChild(no); row.appendChild(ok);
     box.appendChild(pw); box.appendChild(msg); box.appendChild(row); item.appendChild(box);
     no.onclick = function () { box.remove(); };
     ok.onclick = function () {
       if (!pw.value) return showErr(msg, '비밀번호를 입력해 주세요.');
       if (ta && !ta.value.trim()) return showErr(msg, '메시지를 입력해 주세요.');
       ok.disabled = true;
-      api({ action: act, id: e.id, password: pw.value, message: ta ? ta.value.trim() : '' })
-        .then(function (d) {
-          ok.disabled = false;
-          if (!d.ok) return showErr(msg, d.error || '처리하지 못했습니다.');
-          toast(act === 'edit' ? '수정되었습니다' : '삭제되었습니다'); load();
-        }).catch(function () { ok.disabled = false; showErr(msg, '연결에 실패했습니다. 잠시 후 다시 시도해 주세요.'); });
+      api({ action: act, id: e.id, password: pw.value, message: ta ? ta.value.trim() : '' }).then(function (d) {
+        ok.disabled = false;
+        if (!d.ok) return showErr(msg, d.error || '처리하지 못했습니다.');
+        toast(act === 'edit' ? '수정되었습니다' : '삭제되었습니다'); load();
+      }).catch(function () { ok.disabled = false; showErr(msg, '연결에 실패했습니다. 잠시 후 다시 시도해 주세요.'); });
     };
   }
+  $('#gb-open').addEventListener('click', function () { showErr(err, ''); openDlg(gbd); });
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
-    var nick = document.getElementById('gb-nick').value.trim();
-    var pw = document.getElementById('gb-pw').value;
-    var text = document.getElementById('gb-msg').value.trim();
-    if (!URL) return showErr(err, '방명록은 준비 중입니다.');
+    var nick = $('#gb-nick').value.trim(), pw = $('#gb-pw').value, text = $('#gb-msg').value.trim();
+    if (!URL) return showErr(err, CFG.preview ? '미리보기에서는 글을 남길 수 없습니다.' : '방명록은 준비 중입니다.');
     if (!nick || !text) return showErr(err, '닉네임과 메시지를 입력해 주세요.');
     if (pw.length < 4) return showErr(err, '비밀번호를 4자 이상 입력해 주세요.');
     showErr(err, '');
-    var btn = form.querySelector('button[type=submit]'); btn.disabled = true;
+    var btn = $('button[type=submit]', form); btn.disabled = true;
     api({ action: 'add', nick: nick, password: pw, message: text }).then(function (d) {
       btn.disabled = false;
       if (!d.ok) return showErr(err, d.error || '등록하지 못했습니다.');
-      form.reset(); toast('등록되었습니다'); load();
+      form.reset(); closeDlg(gbd); page = 1; toast('등록되었습니다'); load();
     }).catch(function () { btn.disabled = false; showErr(err, '연결에 실패했습니다. 잠시 후 다시 시도해 주세요.'); });
   });
   load();
