@@ -50,6 +50,26 @@
     }
   })();
 
+  // 표지 문구 손글씨 효과: 글자 윤곽을 차례로 그린 뒤 채움
+  (function () {
+    var svg = $('#sign');
+    if (!svg || !svg.getBBox || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    var ps = [].slice.call(svg.querySelectorAll('path'));
+    var lens = ps.map(function (p) { return p.getTotalLength(); });
+    var total = lens.reduce(function (a, b) { return a + b; }, 0);
+    var dur = 2.8, t = 0.4;
+    if (!ps[0] || !ps[0].animate) return;
+    ps.forEach(function (p, i) {
+      var L = lens[i], d = Math.max(0.12, dur * L / total);
+      p.style.strokeDasharray = L + ' ' + L;
+      p.animate([{ strokeDashoffset: L }, { strokeDashoffset: 0 }],
+        { duration: d * 1000, delay: t * 1000, easing: 'ease-in-out', fill: 'both' });
+      p.animate([{ fillOpacity: 0 }, { fillOpacity: 1 }],
+        { duration: 600, delay: (t + d * 0.7) * 1000, easing: 'ease', fill: 'both' });
+      t += d * 0.9;
+    });
+  })();
+
   // 스크롤 등장 효과
   var rv = $$('.rv');
   if ('IntersectionObserver' in window) {
