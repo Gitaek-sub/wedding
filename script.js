@@ -52,7 +52,7 @@
 
   // 표지 문구 손글씨 효과: 글자 윤곽을 차례로 그린 뒤 채움
   (function () {
-    var svg = $('#sign');
+    var svg = $('#hero-sign');
     if (!svg || !svg.getBBox || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
     var ps = [].slice.call(svg.querySelectorAll('path'));
     var lens = ps.map(function (p) { return p.getTotalLength(); });
@@ -166,6 +166,49 @@
   $$('#menu a').forEach(function (a) { a.addEventListener('click', function () { closeDlg(menu); }); });
   $$('[data-close]').forEach(function (b) { b.addEventListener('click', function () { closeDlg(b.closest('dialog')); }); });
   [menu, gbd].forEach(function (d) { d.addEventListener('click', function (e) { if (e.target === d) closeDlg(d); }); });
+
+  // 갤러리 한 장씩 보기 (좌우로 넘김, 확대 없음)
+  (function () {
+    var lb = $('#lb'), tr = $('#lb-track'), cnt = $('#lb-i'), imgs = $$('#gal img'), n = imgs.length;
+    var prev = $('#lb .prev'), next = $('#lb .next');
+    var cur = function () { return Math.round(tr.scrollLeft / (tr.clientWidth || 1)); };
+    var mark = function (i) { cnt.textContent = i + 1; prev.disabled = i <= 0; next.disabled = i >= n - 1; };
+    var go = function (i, smooth) {
+      i = Math.max(0, Math.min(n - 1, i));
+      tr.scrollTo({ left: i * tr.clientWidth, behavior: smooth ? 'smooth' : 'auto' }); mark(i);
+    };
+    imgs.forEach(function (im, i) {
+      im.addEventListener('click', function () {
+        document.documentElement.classList.add('lb-on'); openDlg(lb); go(i, false);
+      });
+    });
+    tr.addEventListener('scroll', function () { mark(cur()); }, { passive: true });
+    prev.addEventListener('click', function () { go(cur() - 1, true); });
+    next.addEventListener('click', function () { go(cur() + 1, true); });
+    lb.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') go(cur() - 1, true);
+      if (e.key === 'ArrowRight') go(cur() + 1, true);
+    });
+    lb.addEventListener('close', function () { document.documentElement.classList.remove('lb-on'); });
+  })();
+
+  // 배경음악: 기본은 꺼짐, 버튼을 눌러야 재생
+  (function () {
+    var a = $('#bgm'), b = $('#bgm-btn');
+    if (!a || !b) return;
+    var set = function (on) {
+      b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', on ? '배경음악 끄기' : '배경음악 켜기');
+    };
+    b.addEventListener('click', function () {
+      if (a.paused) {
+        a.volume = 0.6;
+        var p = a.play(); set(true);
+        if (p && p.catch) p.catch(function () { set(false); toast('음악을 재생할 수 없습니다'); });
+      } else { a.pause(); set(false); }
+    });
+    a.addEventListener('pause', function () { set(false); });
+    a.addEventListener('play', function () { set(true); });
+  })();
 
   // 확대 방지 (iOS 제스처·더블탭)
   ['gesturestart', 'gesturechange', 'gestureend'].forEach(function (n) {
