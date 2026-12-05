@@ -90,7 +90,7 @@ p{margin:0}
 .way{display:flex;flex-direction:column;align-items:center;gap:.55rem}
 .way .t{display:flex;flex-direction:column;align-items:center;gap:.45rem;font-weight:700;font-size:.98rem;padding-bottom:.7rem;width:100%;border-bottom:1px dashed var(--line);color:var(--ink)}
 .way .t svg{color:var(--sage)}
-.way p:not(.t){font-size:.9rem;line-height:1.8;color:var(--sub)}
+.way p:not(.t){font-size:.9rem;line-height:1.8;color:var(--sub);word-break:keep-all}
 
 .tabs{width:100%;display:flex;flex-direction:column;gap:1rem}
 .tab-body{background:#fff;border:1px solid var(--line);border-radius:10px;padding:1.4rem 1.1rem;display:flex;flex-direction:column;gap:.35rem;font-size:.92rem;line-height:1.85;color:var(--ink)}

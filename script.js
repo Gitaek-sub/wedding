@@ -105,20 +105,17 @@
     this.textContent = open ? '접기' : '더보기'; this.setAttribute('aria-expanded', open);
   });
 
-  // 지도/약도 전환, 지도는 탭해야 조작 가능
+  // 약도가 기본, 지도 탭을 누르면 그때 지도를 불러옴 (지도는 한 번 더 탭해야 조작 가능)
+  var frame = $('.map-view iframe');
+  var loadMap = function () { if (frame && !frame.src) frame.src = frame.getAttribute('data-src'); };
   $$('[data-view]').forEach(function (b) {
     b.addEventListener('click', function () {
       $$('[data-view]').forEach(function (x) { x.setAttribute('aria-selected', x === b); });
       $$('[data-panel]').forEach(function (p) { p.hidden = p.getAttribute('data-panel') !== b.getAttribute('data-view'); });
+      if (b.getAttribute('data-view') === 'map') loadMap();
     });
   });
-  var frame = $('.map-view iframe');
   if (frame) {
-    var loadMap = function () { if (!frame.src) frame.src = frame.getAttribute('data-src'); };
-    if ('IntersectionObserver' in window) {
-      var mo = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { loadMap(); mo.disconnect(); } }, { rootMargin: '300px' });
-      mo.observe(frame);
-    } else loadMap();
     var lock = $('.map-lock');
     lock.addEventListener('click', function () { lock.hidden = true; });
   }
