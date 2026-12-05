@@ -1,11 +1,13 @@
-# 이기택 ♥ 이지은 모바일 청첩장
+# 기택 · 지은 모바일 청첩장
 
-GitHub Pages로 게시하는 모바일 청첩장입니다. 빌드 과정 없이 이 폴더의 파일이 그대로 사이트가 됩니다.
+2027.04.11 일요일 오전 11시, 서울대학교 이라운지
+
+https://gitaek-sub.github.io/wedding/
 
 | 파일 | 내용 |
 | --- | --- |
-| index.html | 화면 내용(이름, 인사말, 일시, 오시는 길, 계좌 등) |
-| style.css | 디자인 |
-| script.js | D-day, 복사, 공유, 확대 방지, 방명록 |
+| index.html | 본문 |
+| style.css | 스타일 |
+| script.js | D-day, 복사, 공유, 방명록 |
 | config.js | 방명록 주소, 예식 날짜 |
-| images/ | 웹용으로 줄인 사진 (원본은 올리지 않음) |
+| images/ | 사진 |

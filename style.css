@@ -1,4 +1,4 @@
-/* 모바일 청첩장 스타일 — 색은 캔버스 시안과 같은 값 */
+/* 모바일 청첩장 스타일 */
 :root{--bg:#FBF9F5;--alt:#F4F0E9;--ink:#36322E;--sub:#6A645D;--tau:#7A6956;--olv:#5F6C4E;--line:#E2DBD0;--sun:#A1503F}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
