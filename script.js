@@ -20,6 +20,45 @@
     } catch (e) { fallback(text); done(); }
   }
 
+  // 표지 꽃잎·비눗방울 (동작 줄이기 설정 시 생략, 화면 밖이면 정지)
+  (function () {
+    var fx = $('#fx'), hero = $('.hero');
+    if (!fx || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    var rnd = function (a, b) { return a + Math.random() * (b - a); };
+    var setH = function () { fx.style.setProperty('--h', hero.offsetHeight + 'px'); };
+    setH(); window.addEventListener('resize', setH);
+    var colors = ['#F7C6D0', '#F9D9DF', '#FFFFFF', '#F3B5C2', '#FCE8EC'];
+    for (var i = 0; i < 16; i++) {
+      var p = document.createElement('span'); p.className = 'petal';
+      var c = colors[i % colors.length];
+      p.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 2C17.5 6.5 18.5 14 12 22C5.5 14 6.5 6.5 12 2Z" fill="' + c + '" fill-opacity=".9"/><path d="M12 5C12.5 10 12.5 15 12 20" stroke="#E8A9B6" stroke-opacity=".5" stroke-width=".8" fill="none"/></svg>';
+      var st = p.style;
+      st.left = rnd(-5, 100) + '%';
+      st.setProperty('--s', rnd(13, 26) + 'px');
+      st.setProperty('--d', rnd(9, 16) + 's');
+      st.setProperty('--dl', (-rnd(0, 16)) + 's');
+      st.setProperty('--x1', rnd(-40, 40) + 'px');
+      st.setProperty('--x2', rnd(-70, 70) + 'px');
+      st.setProperty('--r', rnd(2, 4) + 's');
+      st.setProperty('--a0', rnd(-40, 40) + 'deg');
+      st.setProperty('--a1', rnd(120, 260) + 'deg');
+      fx.appendChild(p);
+    }
+    for (var j = 0; j < 12; j++) {
+      var b = document.createElement('span'); b.className = 'bubble'; var bs = b.style;
+      bs.left = rnd(0, 95) + '%';
+      bs.setProperty('--s', rnd(14, 40) + 'px');
+      bs.setProperty('--d', rnd(8, 14) + 's');
+      bs.setProperty('--dl', (-rnd(0, 14)) + 's');
+      bs.setProperty('--x2', rnd(-60, 60) + 'px');
+      fx.appendChild(b);
+    }
+    if ('IntersectionObserver' in window) {
+      var fo = new IntersectionObserver(function (es) { fx.classList.toggle('paused', !es[0].isIntersecting); });
+      fo.observe(hero);
+    }
+  })();
+
   // 스크롤 등장 효과
   var rv = $$('.rv');
   if ('IntersectionObserver' in window) {
