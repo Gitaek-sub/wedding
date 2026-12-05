@@ -20,7 +20,7 @@
     } catch (e) { fallback(text); done(); }
   }
 
-  // 표지 꽃잎·비눗방울 (동작 줄이기 설정 시 생략, 화면 밖이면 정지)
+  // 표지 꽃잎 (동작 줄이기 설정 시 생략, 화면 밖이면 정지)
   (function () {
     var fx = $('#fx'), hero = $('.hero');
     if (!fx || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
@@ -43,15 +43,6 @@
       st.setProperty('--a0', rnd(-40, 40) + 'deg');
       st.setProperty('--a1', rnd(120, 260) + 'deg');
       fx.appendChild(p);
-    }
-    for (var j = 0; j < 12; j++) {
-      var b = document.createElement('span'); b.className = 'bubble'; var bs = b.style;
-      bs.left = rnd(0, 95) + '%';
-      bs.setProperty('--s', rnd(14, 40) + 'px');
-      bs.setProperty('--d', rnd(8, 14) + 's');
-      bs.setProperty('--dl', (-rnd(0, 14)) + 's');
-      bs.setProperty('--x2', rnd(-60, 60) + 'px');
-      fx.appendChild(b);
     }
     if ('IntersectionObserver' in window) {
       var fo = new IntersectionObserver(function (es) { fx.classList.toggle('paused', !es[0].isIntersecting); });

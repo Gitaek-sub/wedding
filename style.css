@@ -19,15 +19,13 @@ p{margin:0}
 .fx.paused *{animation-play-state:paused!important}
 .petal{position:absolute;top:-30px;width:var(--s);height:var(--s);animation:fall var(--d) linear var(--dl) infinite}
 .petal svg{display:block;width:100%;height:100%;animation:spin var(--r) ease-in-out infinite alternate}
-.bubble{position:absolute;bottom:-40px;width:var(--s);height:var(--s);border-radius:50%;opacity:0;
-  background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.95) 0 8%,rgba(255,255,255,.18) 22%,rgba(190,225,255,.14) 55%,rgba(255,205,230,.5) 80%,rgba(255,255,255,.95) 100%);
-  box-shadow:0 0 8px rgba(255,255,255,.5),inset 0 0 4px rgba(255,255,255,.6);animation:float var(--d) ease-in var(--dl) infinite}
 @keyframes fall{0%{transform:translate(0,0)}25%{transform:translate(var(--x1),calc(var(--h)*.27))}50%{transform:translate(var(--x2),calc(var(--h)*.54))}75%{transform:translate(var(--x1),calc(var(--h)*.81))}100%{transform:translate(var(--x2),calc(var(--h)*1.08))}}
 @keyframes spin{from{transform:rotate(var(--a0)) rotateX(0deg)}to{transform:rotate(var(--a1)) rotateX(55deg)}}
-@keyframes float{0%{transform:translate(0,0) scale(.7);opacity:0}12%{opacity:.9}80%{opacity:.75}100%{transform:translate(var(--x2),calc(var(--h)*-.9)) scale(1.05);opacity:0}}
 .hero-text{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:5.5rem 1.5rem 2.6rem;text-align:center;color:#fff;
   background:linear-gradient(to top,rgba(20,24,20,.55),rgba(20,24,20,.25) 55%,rgba(20,24,20,0));text-shadow:0 1px 10px rgba(0,0,0,.25);animation:rise 1.8s ease both}
-.script{font-family:var(--script);font-size:1.7rem;line-height:1.2;margin-bottom:.5rem}
+.script{font-family:var(--script);line-height:1.2}
+.hero-top{position:absolute;left:0;right:0;top:0;z-index:2;margin:0;padding:2.4rem 1rem 4rem;text-align:center;color:#fff;font-size:2.5rem;
+  background:linear-gradient(to bottom,rgba(20,24,20,.35),rgba(20,24,20,0));text-shadow:0 1px 12px rgba(0,0,0,.3);animation:rise 1.8s ease both}
 .hero-text h1{margin:0;font-weight:400;font-size:1.55rem;letter-spacing:.14em}
 .hero-text h1 span{opacity:.75}
 .hero-date{margin-top:.75rem;font-family:var(--num);font-size:1rem;letter-spacing:.18em}
