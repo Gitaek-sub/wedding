@@ -27,8 +27,36 @@
     var rnd = function (a, b) { return a + Math.random() * (b - a); };
     var setH = function () { fx.style.setProperty('--h', hero.offsetHeight + 'px'); };
     setH(); window.addEventListener('resize', setH);
+    if (fx.getAttribute('data-effect') === 'confetti') {
+      // 빨강·분홍 컨페티: 직사각형 위주, 동그라미·하트 조금
+      var cc = ['#E5383B', '#E5383B', '#F25C8A', '#F25C8A', '#F7A1B5', '#F7A1B5', '#FAD1DC', '#FFFFFF'];
+      for (var k = 0; k < 26; k++) {
+        var q = document.createElement('span'); q.className = 'conf';
+        var col = cc[k % cc.length], kind = Math.random(), qs = q.style;
+        if (kind < 0.15) {
+          q.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 21C5 15.5 2 12.3 2 8.6 2 5.6 4.4 3.5 7.1 3.5c1.9 0 3.6 1 4.9 2.8 1.3-1.8 3-2.8 4.9-2.8 2.7 0 5.1 2.1 5.1 5.1 0 3.7-3 6.9-10 12.4z" fill="' + col + '"/></svg>';
+          qs.setProperty('--w', rnd(14, 18) + 'px');
+        } else {
+          q.innerHTML = '<i></i>';
+          var round = kind < 0.35, w = round ? rnd(9, 11) : rnd(8, 10);
+          qs.setProperty('--w', w + 'px');
+          qs.setProperty('--hh', (round ? w : rnd(13, 17)) + 'px');
+          qs.setProperty('--br', round ? '50%' : '1px');
+          qs.setProperty('--c', col);
+        }
+        qs.left = rnd(-3, 100) + '%';
+        qs.setProperty('--d', rnd(6, 10) + 's');
+        qs.setProperty('--dl', (-rnd(0, 10)) + 's');
+        qs.setProperty('--x1', rnd(-30, 30) + 'px');
+        qs.setProperty('--x2', rnd(-55, 55) + 'px');
+        qs.setProperty('--r', rnd(1.2, 2.6) + 's');
+        qs.setProperty('--a0', rnd(0, 180) + 'deg');
+        qs.setProperty('--a1', rnd(360, 720) + 'deg');
+        fx.appendChild(q);
+      }
+    }
     var colors = ['#F7C6D0', '#F9D9DF', '#FFFFFF', '#F3B5C2', '#FCE8EC'];
-    for (var i = 0; i < 16; i++) {
+    for (var i = 0; i < (fx.getAttribute('data-effect') === 'confetti' ? 0 : 16); i++) {
       var p = document.createElement('span'); p.className = 'petal';
       var c = colors[i % colors.length];
       p.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 2C17.5 6.5 18.5 14 12 22C5.5 14 6.5 6.5 12 2Z" fill="' + c + '" fill-opacity=".9"/><path d="M12 5C12.5 10 12.5 15 12 20" stroke="#E8A9B6" stroke-opacity=".5" stroke-width=".8" fill="none"/></svg>';
